@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Grace — Your Personal Life Coach & Therapist</title>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -1066,7 +1066,7 @@ html, body {
   right: 0;
   z-index: 100;
   flex-direction: row;
-  padding: 8px 4px 12px;
+  padding: 8px 4px calc(12px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -4px 20px rgba(74,51,40,0.2);
 }
 .mobile-nav-btn {
@@ -1083,6 +1083,8 @@ html, body {
   cursor: pointer;
   padding: 4px 2px;
   transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
 }
 .mobile-nav-btn .icon { font-size: 20px; }
 .mobile-nav-btn.active { color: var(--gold-light); }
@@ -1090,7 +1092,7 @@ html, body {
 @media (max-width: 768px) {
   #sidebar { display: none !important; }
   #mobile-nav { display: flex; }
-  #main-content { padding-bottom: 68px; }
+  #main-content { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
   .view-header { padding: 20px 20px 12px; }
   .view-header h1 { font-size: 36px; }
   .checkin-content,
@@ -1103,6 +1105,26 @@ html, body {
   .message-bubble { max-width: 85%; }
   .pillars-grid { grid-template-columns: 1fr; }
   #pending-commitments-banner { margin: 12px 18px 0; }
+
+  /* Prevent iOS auto-zoom on input focus (requires font-size >= 16px) */
+  .form-group input,
+  #chat-input,
+  .pillar-note,
+  #new-commitment-input,
+  .modal-input { font-size: 16px; }
+
+  /* Comfortable touch targets */
+  .pcb-check { width: 28px; height: 28px; font-size: 12px; }
+  .commit-checkbox { width: 28px; height: 28px; }
+  .rating-star { width: 40px; height: 40px; }
+  .nav-btn, .new-session-btn, .save-session-btn,
+  .send-btn, .btn-primary, .btn-submit-checkin,
+  .add-commit-btn { -webkit-tap-highlight-color: transparent; }
+}
+
+@media (max-width: 480px) {
+  .setup-card { padding: 32px 24px; }
+  .setup-card .logo-title { font-size: 42px; }
 }
 </style>
 </head>
